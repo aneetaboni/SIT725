@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %><title>Dashboard • BookHive</title></head>
+<body>
+  <%- include('partials/nav') %>
+  <div class="container valign-wrapper" style="min-height: calc(100vh - 64px);">
+    <div class="row center-align" style="width:100%;">
+      <div class="col s12">
+        <h4>Dashboard</h4>
+        <p class="grey-text">Quick actions</p>
+        <div style="margin-top:1rem;">
+          <a href="/books" class="btn">Browse Books</a>
+          <a href="/loans" class="btn grey darken-1">My Loans</a>
+          <a href="/admin" id="admin-link" class="btn orange darken-2 hide">Admin</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.brand-logo { font-weight: 700; }
+.card .card-title a { color: inherit; }
+[data-theme="dark"] body { background:#121212; color:#e6e6e6; }
+[data-theme="dark"] nav { background:#0d47a1 !important; }
+[data-theme="dark"] a { color:#81c4ff; }
+[data-theme="dark"] .card, [data-theme="dark"] .card-panel, [data-theme="dark"] .collection .collection-item { background:#1e1e1e; color:#e6e6e6; }
+[data-theme="dark"] .input-field input, [data-theme="dark"] .input-field textarea { color:#e6e6e6; }
+[data-theme="dark"] .input-field input + label, [data-theme="dark"] .input-field textarea + label { color:#bdbdbd !important; }
+[data-theme="dark"] .grey-text { color:#bdbdbd !important; }
+.hide { display:none !important; }

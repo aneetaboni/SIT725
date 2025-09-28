@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+  <title>Sign Up • BookHive</title>
+  <style>
+    .center-vert { min-height: calc(100vh - 64px); display:flex; align-items:center; justify-content:center; }
+    .signup-panel { width:350px; max-width:90vw; height:400px; display:flex; flex-direction:column; justify-content:center; }
+    .signup-actions { display:flex; align-items:center; gap:1rem; margin-top:1rem; }
+  </style>
+</head>
+<body>
+  <!-- Minimal navbar (no menu items) -->
+  <nav class="blue darken-3">
+    <div class="nav-wrapper container">
+      <a href="/" class="brand-logo">📚 BookHive</a>
+      <ul class="right hide-on-med-and-down">
+        <li>
+          <div class="switch" style="display:flex;align-items:center;height:64px;">
+            <label class="white-text" style="margin:0;display:flex;align-items:center;gap:6px;">
+              <input id="theme-toggle" type="checkbox"><span class="lever"></span>
+            </label>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container center-vert" style="height: calc(100vh - 64px);">
+    <!-- Keep action as a fallback, but we intercept via onsubmit -->
+    <form id="signup-form" class="card-panel signup-panel" method="POST" action="/api/auth/signup">
+      <h5>Create account</h5>
+      <div class="input-field">
+        <input id="su-name" name="name" required autocomplete="name" />
+        <label for="su-name" class="active">Name</label>
+      </div>
+      <div class="input-field">
+        <input id="su-email" name="email" type="email" required autocomplete="email" />
+        <label for="su-email" class="active">Email</label>
+      </div>
+      <div class="input-field">
+        <input id="su-password" name="password" type="password" minlength="6" required autocomplete="new-password" />
+        <label for="su-password" class="active">Password</label>
+      </div>
+      <div class="signup-actions">
+        <button class="btn" type="submit">Sign up</button>
+        <a href="/auth/login" class="grey-text text-darken-1" style="margin-left:8px;">Already have an account?</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  // Route all form submits through our JS handler (works for click + Enter key)
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('signup-form');
+      if (form) form.addEventListener('submit', handleSignup);
+    });
+
+    async function handleSignup(e){
+      e.preventDefault();
+      const form = document.getElementById('signup-form');
+      const name = form['name'].value.trim();
+      const email = form['email'].value.trim();
+      const password = form['password'].value;
+
+      // Client-side validation
+      if (!name) return (window.M?.toast ? M.toast({ html: 'Name is required' }) : alert('Name is required'));
+      if (!email || !/^[^@]+@[^@]+\.[^@]+$/.test(email))
+        return (window.M?.toast ? M.toast({ html: 'Valid email is required' }) : alert('Valid email is required'));
+      if (!password || password.length < 6)
+        return (window.M?.toast ? M.toast({ html: 'Password must be at least 6 characters' }) : alert('Password must be at least 6 characters'));
+
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const json = await res.json();
+
+        if (!res.ok) {
+          // Show server-side messages (e.g., "Email already registered", "Username already taken")
+          const serverMsg =
+            json?.error ||
+            (Array.isArray(json?.errors) && json.errors.map(e => e.msg).join(', ')) ||
+            'Sign up failed';
+          window.M?.toast ? M.toast({ html: serverMsg }) : alert(serverMsg);
+          return;
+        }
+
+        // Success → save tokens & go to dashboard
+        localStorage.setItem('bh_access', json.accessToken);
+        localStorage.setItem('bh_refresh', json.refreshToken);
+        localStorage.setItem('bh_user', JSON.stringify(json.user));
+        window.M?.toast && M.toast({ html: 'Signup successful! Redirecting...' });
+        window.location.assign('/dashboard');
+      } catch {
+        window.M?.toast ? M.toast({ html: 'Network error' }) : alert('Network error');
+      }
+    }
+  </script>
+
+
+
+  <style>
+    .dark-theme { background:#181818!important; color:#eee!important; }
+    .dark-theme .card-panel { background:#232323!important; color:#eee!important; }
+    .dark-theme input, .dark-theme label { color:#eee!important; border-color:#555!important; }
+  </style>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

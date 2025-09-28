@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %><title>Book • BookHive</title></head>
+<body>
+  <%- include('partials/nav') %>
+  <div class="container" style="margin-top:2rem">
+    <div id="book-container"></div>
+    <div class="card-panel" id="review-panel" style="display:none">
+      <h6>Add a review</h6>
+      <form id="review-form">
+        <input type="hidden" name="bookId" />
+        <div class="input-field"><input type="number" name="rating" min="1" max="5" value="5" required /><label class="active">Rating</label></div>
+        <div class="input-field"><textarea name="comment" class="materialize-textarea"></textarea><label>Comment</label></div>
+        <button class="btn">Submit</button>
+      </form>
+      <ul id="reviews" class="collection" style="margin-top:1rem"></ul>
+    </div>
+  </div>
+  <script type="module" src="/js/book-detail.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

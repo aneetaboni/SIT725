@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><%- include('partials/head') %><title>BookHive • Home</title></head>
+  <body>
+    <%- include('partials/nav') %>
+    <div class="container valign-wrapper" style="min-height: calc(100vh - 64px);">
+      <div class="row center-align" style="width:100%;">
+        <div class="col s12">
+          <h3>📚Welcome to BookHive</h3>
+          <p class="grey-text text-darken-1">Please log in or sign up to start borrowing books.</p>
+          <div style="margin-top:1rem;">
+            <a href="/auth/login" class="btn waves-effect waves-light"style="margin-left:8px;">Login</a>
+            <a href="/auth/signup" class="btn grey darken-1"style="margin-left:8px;">Sign Up</a>
+            <!-- <a href="/auth/login?admin=true" class="btn red darken-1" style="margin-left:8px;">Login as Admin</a> -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

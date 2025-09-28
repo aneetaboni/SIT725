@@ -1,0 +1,22 @@
+<% var hideNavLinks = typeof hideNavLinks !== 'undefined' ? hideNavLinks : false; %>
+<nav class="blue darken-3">
+  <div class="nav-wrapper container">
+    <a href="/" class="brand-logo">📚 BookHive</a>
+    <ul id="nav-mobile" class="right hide-on-med-and-down">
+      <% if (!hideNavLinks) { %>
+        <li><a href="/books">Books</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="#" id="logout-link">Logout</a></li>
+        <li><a href="/auth/login" id="login-link">Login</a></li>
+        <li><a href="/auth/signup" id="signup-link">Sign Up</a></li>
+      <% } %>
+      <li>
+        <div class="switch" style="display:flex;align-items:center;height:64px;">
+          <label class="white-text" style="margin:0;display:flex;align-items:center;gap:6px;">
+            <input id="theme-toggle" type="checkbox"><span class="lever"></span> 
+          </label>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
